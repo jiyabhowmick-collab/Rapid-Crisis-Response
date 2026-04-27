@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="navbar">
+<h2>ImpactX AI</h2>
+<div>
+<a href="/">Home</a>
+<a href="/report">Report</a>
+</div>
+</div>
+
+<h2 style="text-align:center;">🚨 Emergency Dashboard</h2>
+
+<div id="toast" style="display:none;position:fixed;top:20px;right:20px;background:red;padding:10px;">
+New Alert 🚨
+</div>
+
+<div style="display:flex;gap:20px;justify-content:center;">
+<div class="card" id="total">Total: 0</div>
+<div class="card" id="high">High: 0</div>
+<div class="card" id="resolved">Resolved: 0</div>
+</div>
+
+<canvas id="chart" style="margin:20px;"></canvas>
+
+<table>
+<tr>
+<th>ID</th>
+<th>Description</th>
+<th>Location</th>
+<th>Priority</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+{% for r in reports %}
+<tr>
+<td>{{r[0]}}</td>
+<td>{{r[1]}}</td>
+<td>📍 {{r[2]}}</td>
+
+<td class="{% if r[3]=='HIGH' %}priority-high{% elif r[3]=='MEDIUM' %}priority-medium{% else %}priority-low{% endif %}">
+🚨 {{r[3]}}
+</td>
+
+<td class="{% if r[4]=='Resolved' %}status-resolved{% else %}status-pending{% endif %}">
+{{r[4]}}
+</td>
+
+<td>
+{% if r[4] != "Resolved" %}
+<a href="/resolve/{{r[0]}}">Resolve</a>
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+</table>
+
+<script>
+
+// sound
+new Audio("https://www.soundjay.com/button/beep-07.wav").play();
+
+// toast
+let t=document.getElementById("toast");
+t.style.display="block";
+setTimeout(()=>t.style.display="none",2000);
+
+// stats
+fetch("/stats").then(r=>r.json()).then(d=>{
+document.getElementById("total").innerText="Total: "+d.total;
+document.getElementById("high").innerText="High: "+d.high;
+document.getElementById("resolved").innerText="Resolved: "+d.resolved;
+
+new Chart(document.getElementById("chart"),{
+type:"bar",
+data:{
+labels:["High Priority","Resolved"],
+datasets:[{data:[d.high,d.resolved]}]
+}
+});
+});
+
+// auto refresh
+setInterval(()=>location.reload(),5000);
+
+</script>
+
+</body>
+</html>

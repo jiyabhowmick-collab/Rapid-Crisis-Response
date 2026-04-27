@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Report Emergency</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="navbar">
+<h2>ImpactX AI</h2>
+<div>
+<a href="/">Home</a>
+<a href="/dashboard">Dashboard</a>
+</div>
+</div>
+
+<div class="hero">
+<h1>Report <span class="red">Emergency</span></h1>
+</div>
+
+<div class="form-container">
+<form method="POST">
+
+<textarea name="description" placeholder="Describe the emergency" required></textarea>
+
+<input type="text" id="location" name="location" required placeholder="Fetching location...">
+
+<button type="submit">Submit Alert</button>
+
+</form>
+</div>
+
+<script>
+navigator.geolocation.getCurrentPosition(function(pos){
+document.getElementById("location").value =
+pos.coords.latitude + "," + pos.coords.longitude;
+});
+</script>
+
+</body>
+</html>

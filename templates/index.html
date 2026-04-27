@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rapid Crisis Response</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="navbar">
+<h2>ImpactX AI</h2>
+<div>
+<a href="/">Home</a>
+<a href="/report">Report</a>
+<a href="/dashboard">Dashboard</a>
+</div>
+</div>
+
+<div class="hero">
+<h1>Rapid <span class="red">Crisis</span> Response</h1>
+<p>Emergency System</p>
+
+<button class="sos-btn" onclick="sendSOS()">SOS</button>
+</div>
+
+<!-- 🔥 CLICKABLE CARDS -->
+<div class="cards">
+
+<div class="card" onclick="goToDashboard()">
+🚨 Instant Alerts
+</div>
+
+<div class="card" onclick="goToReport()">
+📍 Live Location
+</div>
+
+<div class="card" onclick="showAIInfo()">
+🤖 Smart Priority
+</div>
+
+</div>
+
+<script>
+function sendSOS(){
+navigator.geolocation.getCurrentPosition(function(pos){
+let loc = pos.coords.latitude + "," + pos.coords.longitude;
+
+fetch("/report", {
+method:"POST",
+headers:{"Content-Type":"application/x-www-form-urlencoded"},
+body:"description=SOS Emergency&location="+loc
+}).then(()=>window.location="/dashboard");
+});
+}
+
+// Navigation functions
+function goToDashboard(){
+    window.location.href = "/dashboard";
+}
+
+function goToReport(){
+    window.location.href = "/report";
+}
+
+function showAIInfo(){
+    alert("Smart Priority:\n\nFire/Accident → HIGH\nHelp → MEDIUM\nOthers → LOW");
+}
+</script>
+
+</body>
+</html>
