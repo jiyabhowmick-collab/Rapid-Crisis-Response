@@ -1,18 +1,39 @@
-body {
-    margin: 0;
-    font-family: 'Poppins', sans-serif;
-    background: #0A192F;
-    color: white;
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+
+    background:
+    radial-gradient(
+        circle at top,
+        #112240,
+        #0A192F 60%
+    );
+
+    color:white;
+    min-height:100vh;
 }
 
 /* Navbar */
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    padding: 15px 40px;
-    background: rgba(255,255,255,0.05);
-}
+.navbar{
 
+    position:sticky;
+    top:0;
+
+    display:flex;
+    justify-content:space-between;
+
+    padding:18px 50px;
+
+    backdrop-filter:blur(15px);
+
+    background:
+    rgba(255,255,255,0.04);
+
+    border-bottom:
+    1px solid rgba(255,255,255,0.1);
+
+    z-index:1000;
+}
 .navbar a {
     text-decoration: none;
     color: white;
@@ -28,17 +49,36 @@ body {
 .red { color: #FF3B3B; }
 
 /* SOS */
-.sos-btn {
-    margin-top: 30px;
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
-    background: red;
-    font-size: 30px;
-    color: white;
-    border: none;
-    box-shadow: 0 0 30px red;
-    cursor: pointer;
+.sos-btn{
+
+    width:180px;
+    height:180px;
+
+    border:none;
+    border-radius:50%;
+
+    font-size:38px;
+    font-weight:bold;
+
+    color:white;
+
+    background:
+    linear-gradient(
+    135deg,
+    #ff3b3b,
+    #ff6b6b
+    );
+
+    box-shadow:
+    0 0 30px #ff3b3b,
+    0 0 60px rgba(255,59,59,.5);
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+.sos-btn{
+    animation:pulse 2s infinite;
 }
 
 /* Cards */
@@ -49,12 +89,21 @@ body {
     margin-top: 40px;
 }
 
-.card {
-    background: rgba(255,255,255,0.05);
-    padding: 20px;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: 0.3s;
+.card{
+
+    background:
+    rgba(255,255,255,0.06);
+
+    backdrop-filter:blur(12px);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    padding:22px;
+
+    border-radius:15px;
+
+    transition:.3s;
 }
 
 .card:hover {
@@ -99,3 +148,20 @@ canvas {
     background: white;
     border-radius: 10px;
 }
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.08);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+where to add?

@@ -28,6 +28,20 @@
 <button type="submit">Submit Alert</button>
 
 </form>
+<hr>
+
+<h2>🤖 AI Emergency Advisor</h2>
+
+<textarea
+id="incident"
+placeholder="Describe emergency...">
+</textarea>
+
+<button onclick="getAdvice()">
+Get AI Advice
+</button>
+
+<div id="result"></div>
 </div>
 
 <script>
@@ -36,6 +50,34 @@ document.getElementById("location").value =
 pos.coords.latitude + "," + pos.coords.longitude;
 });
 </script>
+<script>
 
+async function getAdvice(){
+
+    let description =
+    document.getElementById("incident").value;
+
+    let formData = new FormData();
+
+    formData.append(
+        "description",
+        description
+    );
+
+    let response =
+    await fetch("/ai_advice",{
+        method:"POST",
+        body:formData
+    });
+
+    let data =
+    await response.json();
+
+    document.getElementById("result")
+    .innerHTML =
+    "<pre>"+data.advice+"</pre>";
+}
+
+</script>
 </body>
 </html>

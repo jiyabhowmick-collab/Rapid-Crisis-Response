@@ -1,9 +1,17 @@
 from flask import Flask, render_template, request, redirect, jsonify
 import sqlite3
 import datetime
-
+import google.generativeai as genai
+import os
+from dotenv import load_dotenv
 app = Flask(__name__)
+load_dotenv()
 
+genai.configure(
+    api_key=os.getenv("GEMINI_API_KEY")
+)
+
+model = genai.GenerativeModel("gemini-1.5-flash")
 # ---------- DB ----------
 def init_db():
     conn = sqlite3.connect("database.db")
@@ -25,13 +33,8 @@ init_db()
 
 # ---------- PRIORITY LOGIC ----------
 def get_priority(text):
-    text = text.lower()
-    if "fire" in text or "accident" in text or "emergency" in text:
-        return "HIGH"
-    elif "help" in text:
-        return "MEDIUM"
-    else:
-        return "LOW"
+    response = model.generate_content(f"Classify the following report as HIGH, MEDIUM, or LOW priority: {text}")
+    return response.text.strip()
 
 # ---------- ROUTES ----------
 @app.route("/")
@@ -99,6 +102,31 @@ def stats():
         "high": high,
         "resolved": resolved
     })
+@app.route("/ai_advice", methods=["POST"])
+def ai_advice():
 
+    description = request.form["description"]
+
+    prompt = f"""
+    You are an emergency response expert.
+
+    Incident:
+    {description}
+
+    Give:
+
+    1. Risk Level
+    2. Immediate Actions
+    3. Safety Advice
+    4. Emergency Services To Contact
+
+    Keep it practical.
+    """
+
+    response = model.generate_content(prompt)
+
+    return jsonify({
+        "advice": response.text
+    })
 if __name__ == "__main__":
     app.run(debug=True)
